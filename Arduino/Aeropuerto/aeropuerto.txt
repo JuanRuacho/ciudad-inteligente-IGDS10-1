@@ -1,0 +1,179 @@
+#include <LiquidCrystal.h>
+#include <SoftwareSerial.h>
+
+LiquidCrystal lcd(9, 8, 7, 6, 5, 4);
+SoftwareSerial bluetooth(10, 11); // RX, TX pins for Bluetooth module
+
+int a = 3;
+int b = 2;
+int c = 14;
+int d = 15;
+int e = 16;
+int f = 17;
+int g = 18;
+
+int led11 = 22;
+int led12 = 24;
+int led13 = 26;
+
+int led21 = 28;
+int led22 = 30;
+int led23 = 32;
+
+char estado;
+String numVuelo;
+
+void setup() {
+  pinMode(a, OUTPUT);
+  pinMode(b, OUTPUT);
+  pinMode(c, OUTPUT);
+  pinMode(d, OUTPUT);
+  pinMode(e, OUTPUT);
+  pinMode(f, OUTPUT);
+  pinMode(g, OUTPUT);
+
+  pinMode(led11, OUTPUT);
+  pinMode(led12, OUTPUT);
+  pinMode(led13, OUTPUT);
+  pinMode(led21, OUTPUT);
+  pinMode(led22, OUTPUT);
+  pinMode(led23, OUTPUT);
+
+  bluetooth.begin(9600); // Initialize Bluetooth module baud rate
+  lcd.begin(16, 2);
+  lcd.setCursor(0, 1);
+  lcd.print("Numero de vuelo:");
+
+  Serial.begin(9600);
+  Serial.println("aeropuerto");
+}
+
+void loop() {
+  if (bluetooth.available()) {
+    estado = bluetooth.read();
+    numVuelo = bluetooth.readString();
+    numVuelo.trim();
+
+    lcd.setCursor(0, 1);
+    lcd.print("            ");
+    lcd.setCursor(0, 1);
+    lcd.println(numVuelo);
+
+ switch (estado) {
+      case 'n':
+        norte();
+        break;
+      case 's':
+        sur();
+        break;
+      case 'e':
+        este();
+        break;
+      case 'o':
+        oeste();
+        break;
+      case 'a':
+        pistaUno();
+        break;
+      case 'b':
+        pistaDos();
+        break;
+      default:
+        // Acción por defecto si el estado no coincide con ninguno de los casos
+        break;
+    }
+  }
+}
+
+
+// Funciones para mostrar las direcciones en el display
+void norte() {
+  digitalWrite(a, LOW);
+  digitalWrite(b, LOW);
+  digitalWrite(c, HIGH);
+  digitalWrite(d, LOW);
+  digitalWrite(e, HIGH);
+  digitalWrite(f, LOW);
+  digitalWrite(g, HIGH);
+}
+
+void sur() {
+  digitalWrite(a, HIGH);
+  digitalWrite(b, LOW);
+  digitalWrite(c, HIGH);
+  digitalWrite(d, HIGH);
+  digitalWrite(e, LOW);
+  digitalWrite(f, HIGH);
+  digitalWrite(g, HIGH);
+}
+
+void este() {
+  digitalWrite(a, HIGH);
+  digitalWrite(b, LOW);
+  digitalWrite(c, LOW);
+  digitalWrite(d, HIGH);
+  digitalWrite(e, HIGH);
+  digitalWrite(f, HIGH);
+  digitalWrite(g, HIGH);
+}
+
+void oeste() {
+  digitalWrite(a, LOW);
+  digitalWrite(b, LOW);
+  digitalWrite(c, HIGH);
+  digitalWrite(d, HIGH);
+  digitalWrite(e, HIGH);
+  digitalWrite(f, LOW);
+  digitalWrite(g, HIGH);
+}
+
+
+//funciones para las pistas
+void pistaUno() {
+  digitalWrite(led21, LOW);
+  digitalWrite(led22, LOW);
+  digitalWrite(led23, LOW);
+
+  digitalWrite(led11, HIGH);
+  delay(150);
+  digitalWrite(led12, HIGH);
+  delay(150);
+  digitalWrite(led13, HIGH);
+  delay(150);
+  digitalWrite(led11, LOW);
+  delay(150);
+  digitalWrite(led12, LOW);
+  delay(150);
+  digitalWrite(led13, LOW);
+  delay(150);
+  digitalWrite(led11, HIGH);
+  delay(150);
+  digitalWrite(led12, HIGH);
+  delay(150);
+  digitalWrite(led13, HIGH);
+}
+
+void pistaDos() {
+  digitalWrite(led11, LOW);
+  digitalWrite(led12, LOW);
+  digitalWrite(led13, LOW);
+
+  digitalWrite(led21, HIGH);
+  delay(150);
+  digitalWrite(led22, HIGH);
+  delay(150);
+  digitalWrite(led23, HIGH);
+  delay(150);
+  digitalWrite(led21, LOW);
+  delay(150);
+  digitalWrite(led22, LOW);
+  delay(150);
+  digitalWrite(led23, LOW);
+  delay(150);
+  digitalWrite(led21, HIGH);
+  delay(150);
+  digitalWrite(led22, HIGH);
+  delay(150);
+  digitalWrite(led23, HIGH);
+}
+
